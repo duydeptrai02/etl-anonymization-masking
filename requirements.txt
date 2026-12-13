@@ -1,0 +1,2 @@
+# Thư viện mật mã AES-256-GCM (khuyến nghị cài đặt; hệ thống vẫn có fallback chuẩn Python 3 nếu chưa cài)
+pycryptodomex>=3.20.0

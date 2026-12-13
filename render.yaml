@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: etl-anonymization-masking
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: ETL_MASTER_KEY
+        value: HaUI-ATBMTT-2026-SecretKey
