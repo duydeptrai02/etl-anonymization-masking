@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ thống Ẩn danh hóa &amp; Che giấu dữ liệu trong ETL</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">ETL</div>
+        <div>
+          <div class="brand-title">ETL PRIVACY GUARD</div>
+          <div class="brand-sub">Anonymization &amp; Masking</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="tab-extract">1. Trích xuất &amp; Quét PII</button>
+        <button class="nav-btn" data-tab="tab-transform">2. Cấu hình Biến đổi</button>
+        <button class="nav-btn" data-tab="tab-compare">3. So sánh Trước / Sau</button>
+        <button class="nav-btn" data-tab="tab-metrics">4. Đánh giá k-Anonymity</button>
+        <button class="nav-btn" data-tab="tab-vault">5. Token Vault &amp; Audit</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="info-chip">Học phần: An toàn &amp; BMTT</div>
+        <div class="info-sub">HaUI – CNTT &amp; Truyền thông</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Hệ thống Ẩn danh hóa và Che giấu dữ liệu trong quá trình ETL</h1>
+          <p class="subtitle">Extract (Trích xuất &amp; phân loại PII) &rarr; Transform (Data Masking, k-Anonymity, Differential Privacy) &rarr; Load (SQLite / CSV / JSON)</p>
+        </div>
+        <div class="topbar-actions">
+          <span id="status-badge" class="badge badge-neutral">Sẵn sàng</span>
+          <button id="btn-run-quick" class="btn btn-primary">Chạy Pipeline ETL</button>
+        </div>
+      </header>
+
+      <div id="alert-box" class="alert hidden"></div>
+
+      <!-- TAB 1: EXTRACT & PII DISCOVERY -->
+      <section id="tab-extract" class="tab-panel active">
+        <div class="card">
+          <div class="card-header">
+            <h2>Bước 1: Trích xuất dữ liệu nguồn (Extract)</h2>
+            <div class="actions-inline">
+              <label for="sample-count">Số bản ghi mẫu:</label>
+              <input id="sample-count" type="number" min="10" max="500" value="100" class="input-sm" />
+              <button id="btn-load-sample" class="btn btn-primary">Sinh &amp; Nạp dữ liệu mẫu</button>
+              <label class="btn btn-outline file-btn">
+                Tải lên CSV
+                <input id="csv-file-input" type="file" accept=".csv,text/csv" hidden />
+              </label>
+            </div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Tổng bản ghi nguồn</div>
+              <div class="kpi-value" id="kpi-raw-count">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Cột Định danh trực tiếp (PII)</div>
+              <div class="kpi-value danger" id="kpi-direct-count">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Cột Bán định danh (QI)</div>
+              <div class="kpi-value warning" id="kpi-qi-count">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Thuộc tính nhạy cảm (PHI/SA)</div>
+              <div class="kpi-value primary" id="kpi-sa-count">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Kết quả phát hiện và phân loại PII tự động (Regex &amp; Schema Profiling)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tên cột</th>
+                  <th>Mô tả</th>
+                  <th>Phân loại bảo mật</th>
+                  <th>Mức độ nhạy cảm</th>
+                  <th>Phương pháp phát hiện</th>
+                  <th>Giá trị mẫu</th>
+                  <th>Kỹ thuật khuyến nghị</th>
+                </tr>
+              </thead>
+              <tbody id="pii-schema-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Xem trước dữ liệu nguồn thô (Raw Records – 15 bản ghi đầu)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã HS</th>
+                  <th>Họ và tên</th>
+                  <th>CCCD</th>
+                  <th>Email</th>
+                  <th>SĐT</th>
+                  <th>Số thẻ</th>
+                  <th>Tuổi</th>
+                  <th>Giới tính</th>
+                  <th>Quận / TP</th>
+                  <th>Thu nhập</th>
+                  <th>Chẩn đoán</th>
+                </tr>
+              </thead>
+              <tbody id="raw-preview-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TRANSFORM POLICY -->
+      <section id="tab-transform" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Cấu hình Che giấu dữ liệu (Data Masking)</h2>
+            <p class="help-text">Áp dụng cho nhóm Định danh trực tiếp (Direct Identifiers) trong giai đoạn Transform.</p>
+
+            <div class="form-group">
+              <label>Họ và tên (full_name)</label>
+              <select id="pol-full_name">
+                <option value="pseudonymize" selected>Pseudonymization (Biệt danh HMAC-SHA256: USR-XXXX)</option>
+                <option value="substitute">Synthetic Substitution (Thay tên giả nhất quán)</option>
+                <option value="shuffle">Shuffling (Xáo trộn trong cột)</option>
+                <option value="redact">Redaction ([REDACTED])</option>
+                <option value="none">Giữ nguyên (Không khuyến nghị)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Số CCCD (cccd)</label>
+              <select id="pol-cccd">
+                <option value="tokenize" selected>Vault Tokenization (AES-256-GCM: TOK-ID-XXXX)</option>
+                <option value="hmac">Keyed Hashing (HMAC-SHA256 một chiều)</option>
+                <option value="partial">Partial Masking (001******789)</option>
+                <option value="redact">Redaction ([REDACTED])</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Email (email)</label>
+              <select id="pol-email">
+                <option value="partial" selected>Partial Masking (an***@gmail.com)</option>
+                <option value="hmac">HMAC-SHA256 Pseudonym Email</option>
+                <option value="redact">Redaction ([REDACTED])</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Số điện thoại (phone)</label>
+              <select id="pol-phone">
+                <option value="partial" selected>Partial Masking (091****789)</option>
+                <option value="hmac">HMAC-SHA256 Keyed Hash</option>
+                <option value="redact">Redaction ([REDACTED])</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Số thẻ / Tài khoản ngân hàng (bank_account)</label>
+              <select id="pol-bank_account">
+                <option value="partial" selected>Format-Preserving Masking (****-****-****-1234)</option>
+                <option value="tokenize">Vault Tokenization (AES-256-GCM: TOK-BK-XXXX)</option>
+                <option value="redact">Redaction ([REDACTED])</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Cấu hình Ẩn danh hóa &amp; Nhiễu vi phân</h2>
+            <p class="help-text">Áp dụng cho nhóm Bán định danh (Quasi-Identifiers) và thuộc tính số nhạy cảm.</p>
+
+            <div class="form-group">
+              <label>Tham số k mục tiêu (k-Anonymity): <strong id="lbl-k">3</strong></label>
+              <input id="pol-k_target" type="range" min="2" max="8" value="3" />
+            </div>
+
+            <div class="form-group">
+              <label>Mức tổng quát hóa Tuổi khởi tạo (Age Hierarchy)</label>
+              <select id="pol-age_level">
+                <option value="0">Mức 0: Giữ nguyên tuổi</option>
+                <option value="1" selected>Mức 1: Nhóm 10 năm ([20-29], [30-39]...)</option>
+                <option value="2">Mức 2: Nhóm 20 năm ([20-39], [40-59]...)</option>
+                <option value="3">Mức 3: Ẩn hoàn toàn (*)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Mức tổng quát hóa Địa lý khởi tạo (Location Hierarchy)</label>
+              <select id="pol-location_level">
+                <option value="0">Mức 0: Quận/Huyện, Thành phố</option>
+                <option value="1" selected>Mức 1: Tỉnh / Thành phố (Hà Nội, TP.HCM...)</option>
+                <option value="2">Mức 2: Khu vực (Miền Bắc / Miền Trung / Miền Nam)</option>
+                <option value="3">Mức 3: Quốc gia (Việt Nam)</option>
+              </select>
+            </div>
+
+            <div class="checkbox-row">
+              <label><input id="pol-auto_generalize" type="checkbox" checked /> Tự động nâng bậc tổng quát hóa để đạt k-Anonymity</label>
+              <label><input id="pol-allow_suppression" type="checkbox" checked /> Cho phép Suppression bản ghi ngoại lai (&lt; k)</label>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="checkbox-row">
+              <label><input id="pol-dp_enabled" type="checkbox" checked /> Bật Differential Privacy (Laplace Mechanism) cho Thu nhập</label>
+            </div>
+            <div class="form-group">
+              <label>Ngân sách quyền riêng tư &epsilon; (Epsilon): <strong id="lbl-eps">1.0</strong> (Nhỏ = riêng tư cao, nhiễu lớn)</label>
+              <input id="pol-epsilon" type="range" min="0.2" max="5.0" step="0.2" value="1.0" />
+            </div>
+
+            <button id="btn-run-etl" class="btn btn-primary btn-block">Thực thi Pipeline ETL &amp; Lưu kết quả</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: BEFORE / AFTER COMPARISON -->
+      <section id="tab-compare" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>So sánh dữ liệu Trước và Sau biến đổi ETL</h2>
+              <p class="help-text">Phiên chạy gần nhất: <strong id="compare-run-id">Chưa chạy</strong></p>
+            </div>
+            <div class="actions-inline">
+              <a id="btn-export-csv" href="/api/export/csv" class="btn btn-outline">Xuất CSV sạch</a>
+              <a id="btn-export-json" href="/api/export/json" class="btn btn-outline">Xuất JSON sạch</a>
+            </div>
+          </div>
+
+          <h3>Dữ liệu SAU biến đổi (Masked &amp; Anonymized Output)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã HS</th>
+                  <th>Họ tên (Masked)</th>
+                  <th>CCCD (Token/Hash)</th>
+                  <th>Email</th>
+                  <th>SĐT</th>
+                  <th>Số thẻ</th>
+                  <th>Nhóm tuổi (QI)</th>
+                  <th>Giới tính</th>
+                  <th>Khu vực (QI)</th>
+                  <th>Thu nhập DP</th>
+                  <th>Chẩn đoán</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="processed-preview-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Đối chiếu từng trường của bản ghi đầu tiên (Before vs After)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Thuộc tính</th>
+                  <th>Dữ liệu gốc (Raw)</th>
+                  <th>Dữ liệu sau biến đổi (Sanitized)</th>
+                  <th>Kỹ thuật đã áp dụng</th>
+                </tr>
+              </thead>
+              <tbody id="diff-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: METRICS & K-ANONYMITY -->
+      <section id="tab-metrics" class="tab-panel">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">k-Anonymity đạt được</div>
+            <div class="kpi-value success" id="m-k-achieved">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">l-Diversity tối thiểu</div>
+            <div class="kpi-value primary" id="m-l-min">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Giảm rủi ro tái định danh</div>
+            <div class="kpi-value success" id="m-risk-reduction">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Độ bảo toàn hữu ích dữ liệu</div>
+            <div class="kpi-value primary" id="m-utility">-</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>So sánh Rủi ro tái định danh &amp; Thống kê (Trước vs Sau)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Chỉ số đánh giá</th>
+                    <th>Trước ETL (Raw)</th>
+                    <th>Sau ETL (Sanitized)</th>
+                  </tr>
+                </thead>
+                <tbody id="metrics-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Các lớp tương đương (Equivalence Classes) sau ẩn danh</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nhóm tuổi</th>
+                    <th>Giới tính</th>
+                    <th>Vị trí</th>
+                    <th>Số bản ghi (k)</th>
+                    <th>Rủi ro (1/k)</th>
+                  </tr>
+                </thead>
+                <tbody id="eq-classes-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: TOKEN VAULT & AUDIT LOG -->
+      <section id="tab-vault" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Tra cứu giải mã Token (Authorized Detokenization)</h2>
+            <p class="help-text">Chỉ quản trị viên có Master Key hợp lệ mới giải mã được bản mã AES-256-GCM trong bảng <code>token_vault</code>.</p>
+            <div class="form-group">
+              <label>Mã Token (VD: TOK-ID-...)</label>
+              <input id="vault-token" type="text" placeholder="Nhập hoặc nhấn chọn Token từ danh sách" />
+            </div>
+            <div class="form-group">
+              <label>Master Key xác thực</label>
+              <input id="vault-key" type="password" value="HaUI-ATBMTT-2026-SecretKey" />
+            </div>
+            <button id="btn-detokenize" class="btn btn-primary">Xác thực &amp; Giải mã Token</button>
+            <div id="vault-result" class="vault-result hidden"></div>
+          </div>
+
+          <div class="card">
+            <h3>Danh sách Token đang lưu trong SQLite Vault</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Cột</th>
+                    <th>Bản mã AES-256-GCM (trích)</th>
+                  </tr>
+                </thead>
+                <tbody id="vault-list-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Nhật ký kiểm toán hệ thống (Audit Logs – SQLite)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Thời gian</th>
+                  <th>Mã phiên</th>
+                  <th>Hành động</th>
+                  <th>Số bản ghi</th>
+                  <th>k đạt</th>
+                  <th>&epsilon; (DP)</th>
+                  <th>Rủi ro (Trước &rarr; Sau)</th>
+                </tr>
+              </thead>
+              <tbody id="audit-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

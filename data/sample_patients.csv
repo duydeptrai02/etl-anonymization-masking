@@ -1,0 +1,101 @@
+﻿record_code,full_name,cccd,email,phone,bank_account,age,gender,district,city,income,diagnosis
+HS0001,Huỳnh Đức Dũng,036068683594,dung.huynh01@vnpt.vn,0359236009,5538-8226-4931-1041,58,Nam,Thanh Khê,Đà Nẵng,11.7,Viêm dạ dày
+HS0002,Vũ Văn Sơn,048075320436,son.vu02@vnpt.vn,0906832730,5903-6843-7166-9414,51,Nam,Ngũ Hành Sơn,Đà Nẵng,11.5,Viêm dạ dày
+HS0003,Võ Hữu Hùng,079077776116,hung.vo03@outlook.com,0917188185,4744-8554-7917-2485,49,Nam,Quận 7,TP.HCM,43.7,Hen phế quản
+HS0004,Ngô Thu Linh,036174614883,linh.ngo04@vnpt.vn,0355339316,5729-7880-8851-9404,52,Nữ,Hải Châu,Đà Nẵng,40.3,Hen phế quản
+HS0005,Hồ Minh An,036061803052,an.ho05@gmail.com,0868885968,4291-8898-4750-2999,65,Nam,Ngũ Hành Sơn,Đà Nẵng,36.2,Đau cột sống thắt lưng
+HS0006,Đỗ Quỳnh Ngọc,048181674775,ngoc.do06@vnpt.vn,0868265655,4414-5823-5407-1151,45,Nữ,Cầu Giấy,Hà Nội,14.4,Hen phế quản
+HS0007,Hồ Khánh Lan,048194826293,lan.ho07@vnpt.vn,0389577633,5570-9145-8114-1550,32,Nữ,Quận 1,TP.HCM,21.0,Tăng huyết áp
+HS0008,Đỗ Quỳnh Mai,031195983362,mai.do08@vnpt.vn,0985470559,5849-9166-7064-2583,31,Nữ,Hai Bà Trưng,Hà Nội,38.0,Rối loạn mỡ máu
+HS0009,Vũ Văn Bình,031206708845,binh.vu09@gmail.com,0965158025,4247-1731-9953-5399,20,Nam,Ngũ Hành Sơn,Đà Nẵng,38.4,Viêm dạ dày
+HS0010,Nguyễn Tuấn Sơn,036069906908,son.nguyen10@vnpt.vn,0974740105,4968-3149-9269-5762,57,Nam,Bắc Từ Liêm,Hà Nội,25.0,Tiểu đường tuýp 2
+HS0011,Hồ Hữu Phong,031080947244,phong.ho11@haui.edu.vn,0354300029,4770-1231-2738-7379,46,Nam,Bắc Từ Liêm,Hà Nội,10.5,Viêm dạ dày
+HS0012,Hồ Thị Anh,031174443681,anh.ho12@outlook.com,0386470089,5871-2988-9152-8644,52,Nữ,Thanh Khê,Đà Nẵng,32.9,Tiểu đường tuýp 2
+HS0013,Đặng Quang Long,048067581104,long.dang13@haui.edu.vn,0987696744,4069-4202-3840-1741,59,Nam,Ngũ Hành Sơn,Đà Nẵng,30.0,Tăng huyết áp
+HS0014,Ngô Phương Mai,001161235412,mai.ngo14@haui.edu.vn,0353310587,4328-4047-7389-5469,65,Nữ,Quận 7,TP.HCM,29.6,Tăng huyết áp
+HS0015,Hoàng Ngọc Lan,048195586450,lan.hoang15@vnpt.vn,0865826306,4957-3899-6337-9508,31,Nữ,Thủ Đức,TP.HCM,26.1,Hen phế quản
+HS0016,Ngô Thu Hà,001192197642,ha.ngo16@vnpt.vn,0937845145,5116-3989-1445-6766,34,Nữ,Đống Đa,Hà Nội,22.4,Đau cột sống thắt lưng
+HS0017,Trần Hữu Phong,036058866478,phong.tran17@haui.edu.vn,0905497983,5372-3172-2662-5320,68,Nam,Bắc Từ Liêm,Hà Nội,46.2,Tiểu đường tuýp 2
+HS0018,Bùi Văn Khánh,079060777321,khanh.bui18@gmail.com,0356260511,4566-2047-5768-6154,66,Nam,Đống Đa,Hà Nội,18.8,Tăng huyết áp
+HS0019,Phan Hữu Long,001206201135,long.phan19@haui.edu.vn,0916199572,4251-2537-6739-6160,20,Nam,Thủ Đức,TP.HCM,32.5,Đau cột sống thắt lưng
+HS0020,Phan Tuấn Quân,036093585144,quan.phan20@vnpt.vn,0987277142,5763-9212-5121-7374,33,Nam,Quận 1,TP.HCM,45.9,Viêm dạ dày
+HS0021,Đỗ Gia An,048088403621,an.do21@gmail.com,0907990000,4653-1332-9882-6611,38,Nam,Hai Bà Trưng,Hà Nội,30.7,Đau cột sống thắt lưng
+HS0022,Lê Đức Bình,079204647968,binh.le22@outlook.com,0901483086,4869-3069-6832-7804,22,Nam,Quận 7,TP.HCM,23.4,Rối loạn mỡ máu
+HS0023,Hồ Minh Cường,001072793698,cuong.ho23@vnpt.vn,0903477715,4467-1382-1271-5535,54,Nam,Hải Châu,Đà Nẵng,27.4,Viêm dạ dày
+HS0024,Lê Thu Dung,001171781797,dung.le24@outlook.com,0939731684,5545-6201-1921-1186,55,Nữ,Ngũ Hành Sơn,Đà Nẵng,47.1,Rối loạn mỡ máu
+HS0025,Phạm Minh Tuấn,048081928546,tuan.pham25@haui.edu.vn,0355626517,4703-4292-7139-6883,45,Nam,Thủ Đức,TP.HCM,33.7,Hen phế quản
+HS0026,Hồ Quỳnh Hà,031196261249,ha.ho26@vnpt.vn,0916946386,5666-9572-7690-1614,30,Nữ,Ngũ Hành Sơn,Đà Nẵng,15.3,Viêm dạ dày
+HS0027,Võ Quỳnh Dung,001161119243,dung.vo27@haui.edu.vn,0901748986,5956-7443-7235-9830,65,Nữ,Hải Châu,Đà Nẵng,40.6,Đau cột sống thắt lưng
+HS0028,Võ Đức Bình,031097449815,binh.vo28@outlook.com,0901697740,5510-4109-3657-5799,29,Nam,Quận 1,TP.HCM,29.9,Viêm dạ dày
+HS0029,Phan Quang Tuấn,001066988467,tuan.phan29@vnpt.vn,0866966953,5663-9804-3799-9457,60,Nam,Cầu Giấy,Hà Nội,15.6,Hen phế quản
+HS0030,Lê Văn Bình,001074982809,binh.le30@outlook.com,0987173957,4619-4542-9718-3526,52,Nam,Thanh Khê,Đà Nẵng,32.6,Tiểu đường tuýp 2
+HS0031,Huỳnh Hoàng Bình,001060499715,binh.huynh31@outlook.com,0902972144,4712-8772-9171-2981,66,Nam,Hải Châu,Đà Nẵng,29.0,Viêm dạ dày
+HS0032,Đặng Thanh Chi,001302947688,chi.dang32@vnpt.vn,0905451062,5542-4703-3758-6324,24,Nữ,Quận 7,TP.HCM,28.5,Viêm dạ dày
+HS0033,Đỗ Khánh Linh,079186306030,linh.do33@vnpt.vn,0966847641,5554-6736-7712-7252,40,Nữ,Hai Bà Trưng,Hà Nội,14.6,Đau cột sống thắt lưng
+HS0034,Phan Hữu Khánh,048099379399,khanh.phan34@vnpt.vn,0903438774,5116-5393-4838-6435,27,Nam,Đống Đa,Hà Nội,30.7,Tăng huyết áp
+HS0035,Hoàng Khánh Trang,031181122775,trang.hoang35@outlook.com,0866651188,4194-9104-9952-9465,45,Nữ,Hai Bà Trưng,Hà Nội,25.3,Đau cột sống thắt lưng
+HS0036,Nguyễn Minh Yến,001195380027,yen.nguyen36@outlook.com,0976603819,5185-7793-8797-8912,31,Nữ,Quận 3,TP.HCM,9.0,Tiểu đường tuýp 2
+HS0037,Bùi Hữu Khánh,079205929155,khanh.bui37@vnpt.vn,0355645769,5275-7052-2294-4074,21,Nam,Hải Châu,Đà Nẵng,38.9,Tăng huyết áp
+HS0038,Huỳnh Quang Nam,036093805841,nam.huynh38@haui.edu.vn,0902414020,5162-7832-9549-3183,33,Nam,Bắc Từ Liêm,Hà Nội,9.6,Rối loạn mỡ máu
+HS0039,Lê Quang Nam,048064460246,nam.le39@outlook.com,0939047903,4522-9000-6358-5097,62,Nam,Cầu Giấy,Hà Nội,33.9,Tiểu đường tuýp 2
+HS0040,Vũ Tuấn Hùng,031058308387,hung.vu40@outlook.com,0909594862,5724-7552-5981-4576,68,Nam,Thanh Khê,Đà Nẵng,10.6,Rối loạn mỡ máu
+HS0041,Đỗ Hữu Nam,001067994487,nam.do41@outlook.com,0386334072,5352-6564-6899-3968,59,Nam,Bắc Từ Liêm,Hà Nội,47.6,Tiểu đường tuýp 2
+HS0042,Ngô Minh Trang,036300325279,trang.ngo42@gmail.com,0385041552,4429-8028-9323-9627,26,Nữ,Đống Đa,Hà Nội,28.8,Viêm dạ dày
+HS0043,Lê Thanh Lan,031165658579,lan.le43@haui.edu.vn,0973568720,5492-3358-3150-2000,61,Nữ,Ngũ Hành Sơn,Đà Nẵng,42.7,Viêm dạ dày
+HS0044,Ngô Ngọc Dung,036189826611,dung.ngo44@outlook.com,0978672123,4344-4056-1878-4041,37,Nữ,Ngũ Hành Sơn,Đà Nẵng,14.6,Đau cột sống thắt lưng
+HS0045,Võ Thị Hương,036192481846,huong.vo45@gmail.com,0387824903,4317-6316-3386-9326,34,Nữ,Cầu Giấy,Hà Nội,27.1,Tăng huyết áp
+HS0046,Huỳnh Hữu Khánh,001058271767,khanh.huynh46@haui.edu.vn,0988094080,5358-8096-4267-3796,68,Nam,Hai Bà Trưng,Hà Nội,17.4,Rối loạn mỡ máu
+HS0047,Huỳnh Minh Phong,031079581701,phong.huynh47@outlook.com,0966179249,5288-8216-8893-2503,47,Nam,Hai Bà Trưng,Hà Nội,37.7,Tăng huyết áp
+HS0048,Huỳnh Minh Bình,079095772247,binh.huynh48@vnpt.vn,0968178919,4062-9960-3373-5402,31,Nam,Quận 1,TP.HCM,37.7,Rối loạn mỡ máu
+HS0049,Vũ Hoàng Hùng,031084244648,hung.vu49@gmail.com,0974734464,5985-6881-8471-7183,42,Nam,Thanh Khê,Đà Nẵng,33.5,Tăng huyết áp
+HS0050,Hồ Quỳnh Trang,031301591320,trang.ho50@outlook.com,0359814702,5681-9688-2610-5523,25,Nữ,Quận 1,TP.HCM,10.0,Hen phế quản
+HS0051,Trần Hoàng Quân,031200937953,quan.tran51@vnpt.vn,0381368534,4313-6216-3200-1435,26,Nam,Bắc Từ Liêm,Hà Nội,24.0,Tiểu đường tuýp 2
+HS0052,Nguyễn Thị Yến,036302646112,yen.nguyen52@gmail.com,0933570821,4628-8713-4965-6279,24,Nữ,Lê Chân,Hải Phòng,43.9,Đau cột sống thắt lưng
+HS0053,Phan Quang Phong,031086143289,phong.phan53@vnpt.vn,0964091809,4898-4090-2863-8803,40,Nam,Thanh Khê,Đà Nẵng,23.6,Hen phế quản
+HS0054,Vũ Quang Long,001060655260,long.vu54@vnpt.vn,0975943781,4493-9541-6142-5379,66,Nam,Quận 7,TP.HCM,42.6,Hen phế quản
+HS0055,Huỳnh Minh Phong,036099486386,phong.huynh55@haui.edu.vn,0983853179,4936-7642-2819-2731,27,Nam,Quận 7,TP.HCM,24.3,Tăng huyết áp
+HS0056,Phạm Văn Hùng,079058650210,hung.pham56@outlook.com,0932418549,4522-3746-1595-4580,68,Nam,Lê Chân,Hải Phòng,41.8,Đau cột sống thắt lưng
+HS0057,Vũ Văn Khánh,031062981743,khanh.vu57@gmail.com,0969077566,4096-5772-2492-3758,64,Nam,Ngũ Hành Sơn,Đà Nẵng,11.1,Tiểu đường tuýp 2
+HS0058,Hoàng Văn Nam,001090834741,nam.hoang58@haui.edu.vn,0359668672,5195-9850-4899-9114,36,Nam,Cầu Giấy,Hà Nội,29.9,Tiểu đường tuýp 2
+HS0059,Vũ Thu Hà,001304533592,ha.vu59@vnpt.vn,0352499444,4903-3924-3811-4881,22,Nữ,Đống Đa,Hà Nội,30.6,Hen phế quản
+HS0060,Phan Quỳnh Trang,079165590848,trang.phan60@gmail.com,0916776906,4152-3134-9467-4984,61,Nữ,Thủ Đức,TP.HCM,42.9,Tiểu đường tuýp 2
+HS0061,Lê Khánh Ngọc,079199101580,ngoc.le61@vnpt.vn,0989355369,5288-7858-6547-9393,27,Nữ,Quận 3,TP.HCM,11.8,Đau cột sống thắt lưng
+HS0062,Bùi Hữu Dũng,031099356647,dung.bui62@outlook.com,0976148543,5528-9704-1171-1467,27,Nam,Quận 3,TP.HCM,44.8,Tiểu đường tuýp 2
+HS0063,Đặng Thu Hà,031164886949,ha.dang63@haui.edu.vn,0359021476,4231-2106-3083-1065,62,Nữ,Thanh Khê,Đà Nẵng,29.3,Tiểu đường tuýp 2
+HS0064,Hoàng Thị Mai,048168257878,mai.hoang64@vnpt.vn,0918450406,5202-2990-2576-4726,58,Nữ,Quận 3,TP.HCM,26.0,Tăng huyết áp
+HS0065,Hoàng Khánh Mai,048160363102,mai.hoang65@vnpt.vn,0868876902,4607-6130-3755-2665,66,Nữ,Thanh Khê,Đà Nẵng,30.1,Tiểu đường tuýp 2
+HS0066,Đỗ Hữu Tuấn,031058335770,tuan.do66@outlook.com,0972702999,4470-7310-3104-6492,68,Nam,Ngũ Hành Sơn,Đà Nẵng,29.7,Tiểu đường tuýp 2
+HS0067,Võ Minh Yến,048190574117,yen.vo67@haui.edu.vn,0979534076,4618-1613-4201-5920,36,Nữ,Đống Đa,Hà Nội,42.0,Đau cột sống thắt lưng
+HS0068,Vũ Gia Sơn,001075741556,son.vu68@outlook.com,0919620781,4691-5881-7783-4699,51,Nam,Lê Chân,Hải Phòng,33.4,Hen phế quản
+HS0069,Hồ Thanh Lan,031158651294,lan.ho69@haui.edu.vn,0918067880,5076-8033-7347-6967,68,Nữ,Hai Bà Trưng,Hà Nội,30.6,Rối loạn mỡ máu
+HS0070,Ngô Thị Chi,079191283313,chi.ngo70@vnpt.vn,0868933659,5667-3577-8134-9405,35,Nữ,Hai Bà Trưng,Hà Nội,23.3,Hen phế quản
+HS0071,Trần Đức Dũng,001081579581,dung.tran71@outlook.com,0352651968,4852-4850-6262-6088,45,Nam,Cầu Giấy,Hà Nội,12.3,Tăng huyết áp
+HS0072,Bùi Ngọc Mai,031166204379,mai.bui72@gmail.com,0969148910,4698-3967-3041-2418,60,Nữ,Quận 3,TP.HCM,17.8,Rối loạn mỡ máu
+HS0073,Ngô Thu Ngọc,079179195593,ngoc.ngo73@gmail.com,0388097493,5794-2027-8238-9157,47,Nữ,Cầu Giấy,Hà Nội,26.2,Viêm dạ dày
+HS0074,Nguyễn Gia Cường,001079368161,cuong.nguyen74@haui.edu.vn,0862828307,4716-3767-1179-3320,47,Nam,Thanh Khê,Đà Nẵng,32.5,Viêm dạ dày
+HS0075,Hồ Minh Chi,079162482619,chi.ho75@gmail.com,0862388707,5183-5328-6229-7994,64,Nữ,Thanh Khê,Đà Nẵng,42.7,Viêm dạ dày
+HS0076,Đỗ Minh Phong,048080135707,phong.do76@outlook.com,0358719044,4594-7773-5269-4406,46,Nam,Lê Chân,Hải Phòng,45.3,Đau cột sống thắt lưng
+HS0077,Lê Thanh Ngọc,048187426413,ngoc.le77@gmail.com,0961032476,5879-4245-6531-6213,39,Nữ,Lê Chân,Hải Phòng,44.9,Đau cột sống thắt lưng
+HS0078,Bùi Tuấn Long,031065742010,long.bui78@vnpt.vn,0862786848,5998-7105-8054-8420,61,Nam,Thanh Khê,Đà Nẵng,21.3,Rối loạn mỡ máu
+HS0079,Nguyễn Thanh Linh,048159930833,linh.nguyen79@outlook.com,0381168113,4737-7772-8634-1721,67,Nữ,Thanh Khê,Đà Nẵng,9.4,Đau cột sống thắt lưng
+HS0080,Võ Thị Chi,031185374335,chi.vo80@vnpt.vn,0905317858,4004-4379-4576-1944,41,Nữ,Bắc Từ Liêm,Hà Nội,17.5,Tăng huyết áp
+HS0081,Ngô Khánh Chi,036163662623,chi.ngo81@gmail.com,0903129684,4221-7854-4758-2909,63,Nữ,Lê Chân,Hải Phòng,47.9,Tăng huyết áp
+HS0082,Đặng Gia An,031098974474,an.dang82@gmail.com,0907861105,5888-7078-8228-4115,28,Nam,Cầu Giấy,Hà Nội,24.9,Tiểu đường tuýp 2
+HS0083,Bùi Ngọc Thảo,001181171838,thao.bui83@vnpt.vn,0869019334,4903-3407-1013-5709,45,Nữ,Bắc Từ Liêm,Hà Nội,40.0,Rối loạn mỡ máu
+HS0084,Hoàng Hoàng Phong,079067315541,phong.hoang84@outlook.com,0975951063,4063-2688-4167-8640,59,Nam,Quận 7,TP.HCM,11.5,Rối loạn mỡ máu
+HS0085,Ngô Văn Khánh,001070389878,khanh.ngo85@haui.edu.vn,0966707317,4524-2520-5974-9831,56,Nam,Hải Châu,Đà Nẵng,12.9,Hen phế quản
+HS0086,Đỗ Quang Nam,048071924745,nam.do86@haui.edu.vn,0973511027,4397-5129-2960-7395,55,Nam,Quận 1,TP.HCM,31.7,Rối loạn mỡ máu
+HS0087,Phạm Phương Dung,031183167722,dung.pham87@haui.edu.vn,0909964843,4100-6654-4708-5522,43,Nữ,Thủ Đức,TP.HCM,33.6,Tăng huyết áp
+HS0088,Lê Quỳnh Mai,001181317923,mai.le88@outlook.com,0985335729,5981-7789-2177-8844,45,Nữ,Quận 3,TP.HCM,19.7,Tiểu đường tuýp 2
+HS0089,Trần Hữu Long,079201785941,long.tran89@haui.edu.vn,0351190103,4061-6163-4310-1454,25,Nam,Ngũ Hành Sơn,Đà Nẵng,41.7,Tăng huyết áp
+HS0090,Vũ Minh Trang,036185882134,trang.vu90@haui.edu.vn,0917004608,5724-9065-9005-8027,41,Nữ,Cầu Giấy,Hà Nội,33.2,Viêm dạ dày
+HS0091,Phạm Quỳnh Ngọc,036166461133,ngoc.pham91@vnpt.vn,0352357162,5303-1340-8100-8630,60,Nữ,Ngũ Hành Sơn,Đà Nẵng,10.6,Hen phế quản
+HS0092,Vũ Minh Sơn,031076226132,son.vu92@outlook.com,0985432783,4241-4980-7925-4695,50,Nam,Ngũ Hành Sơn,Đà Nẵng,16.7,Tiểu đường tuýp 2
+HS0093,Bùi Thị Chi,036304597679,chi.bui93@outlook.com,0977606184,5847-3167-4259-5940,22,Nữ,Đống Đa,Hà Nội,20.7,Rối loạn mỡ máu
+HS0094,Phan Minh Ngọc,079179193765,ngoc.phan94@vnpt.vn,0867174231,5790-4524-9906-9023,47,Nữ,Quận 1,TP.HCM,39.0,Đau cột sống thắt lưng
+HS0095,Đỗ Tuấn Phong,079201875615,phong.do95@outlook.com,0972329100,4942-3880-4614-4694,25,Nam,Quận 1,TP.HCM,33.1,Rối loạn mỡ máu
+HS0096,Nguyễn Quỳnh Yến,001188761440,yen.nguyen96@gmail.com,0908791116,4688-2102-7350-9606,38,Nữ,Hải Châu,Đà Nẵng,25.5,Viêm dạ dày
+HS0097,Trần Thu Yến,048163224964,yen.tran97@gmail.com,0353172753,4506-6335-6203-4700,63,Nữ,Quận 1,TP.HCM,32.8,Viêm dạ dày
+HS0098,Bùi Hữu Cường,048070913925,cuong.bui98@vnpt.vn,0908714240,5060-2218-3111-5356,56,Nam,Quận 1,TP.HCM,24.2,Tiểu đường tuýp 2
+HS0099,Trần Thanh Linh,036158823739,linh.tran99@gmail.com,0351007564,4142-1896-1260-1703,68,Nữ,Ngũ Hành Sơn,Đà Nẵng,20.9,Tiểu đường tuýp 2
+HS0100,Nguyễn Hoàng An,036205213486,an.nguyen100@vnpt.vn,0914334491,5540-3553-9073-4290,21,Nam,Hai Bà Trưng,Hà Nội,10.0,Rối loạn mỡ máu
